@@ -1,0 +1,52 @@
+# DiaRisk: Predicting Diabetes Risk from Lifestyle and Health Indicators
+
+ENG345 Machine Learning for Engineers, term project (individual).
+Nisanur Öpöz, 220106006029.
+
+The project predicts whether a person has prediabetes or diabetes from 21 survey answers about health and lifestyle
+(BMI, blood pressure, cholesterol, physical activity, age, income and so on). It is a binary classification problem
+with an imbalanced target (13.9% positive), so recall and ROC-AUC for the diabetic class are the main metrics.
+
+## Data
+
+CDC Diabetes Health Indicators, UCI Machine Learning Repository, https://doi.org/10.24432/C53919.
+253,680 responses from the 2015 BRFSS survey, 21 features, target `Diabetes_binary`.
+
+The data is not stored in this repository. `src/data_processing.load_raw()` downloads it from UCI into `data/raw/`
+the first time it is called.
+
+## Setup
+
+Python 3.12 is used.
+
+```
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## How to run
+
+Run the notebooks in order from the `notebooks` folder:
+
+1. `01_exploration.ipynb` - data exploration and quality checks
+2. `02_preprocessing.ipynb` - cleaning, new features, train/test split (writes `data/processed/`)
+3. `03_modeling.ipynb` - baseline and first models, initial experiments
+
+Figures are saved to `reports/figures/`.
+
+## Structure
+
+```
+data/raw, data/processed   downloaded and processed data (not tracked)
+notebooks/                 exploration, preprocessing and modelling notebooks
+src/                       data_processing.py, models.py, evaluation.py
+models/saved_models/       trained models (later)
+reports/                   proposal, progress report, figures
+presentations/             final slides (later)
+```
+
+## Status
+
+- Done: EDA, cleaning, feature engineering, baseline and untuned k-NN, Decision Tree and Gaussian NB.
+- Next: GridSearchCV tuning, decision threshold selection, PCA, Bernoulli NB, final comparison.

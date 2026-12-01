@@ -1,0 +1,6 @@
+,Accuracy,Precision,Recall,F1,ROC-AUC,Train time (s)
+Baseline (majority),0.8607,0.0,0.0,0.0,0.5,0.0154
+Decision Tree (depth=8),0.8632,0.5468,0.105,0.1761,0.8152,0.5996
+Gaussian NB,0.772,0.3245,0.5883,0.4183,0.7853,0.1028
+k-NN (k=5),0.8464,0.3958,0.1951,0.2613,0.7159,0.0152
+"Decision Tree (depth=8, balanced)",0.7135,0.2976,0.7763,0.4303,0.8128,0.5969
