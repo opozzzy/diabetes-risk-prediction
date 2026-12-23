@@ -32,6 +32,8 @@ Run the notebooks in order from the `notebooks` folder:
 1. `01_exploration.ipynb` - data exploration and quality checks
 2. `02_preprocessing.ipynb` - cleaning, new features, train/test split (writes `data/processed/`)
 3. `03_modeling.ipynb` - baseline and first models, initial experiments
+4. `04_tuning.ipynb` - grid search, threshold selection, saves the final model
+5. `05_pca_final.ipynb` - PCA, duplicate check, final comparison
 
 Figures are saved to `reports/figures/`.
 
@@ -41,12 +43,15 @@ Figures are saved to `reports/figures/`.
 data/raw, data/processed   downloaded and processed data (not tracked)
 notebooks/                 exploration, preprocessing and modelling notebooks
 src/                       data_processing.py, models.py, evaluation.py
-models/saved_models/       trained models (later)
+models/saved_models/       final model from notebook 04 (not tracked)
 reports/                   proposal, progress report, figures
 presentations/             final slides (later)
 ```
 
 ## Status
 
-- Done: EDA, cleaning, feature engineering, baseline and untuned k-NN, Decision Tree and Gaussian NB.
-- Next: GridSearchCV tuning, decision threshold selection, PCA, Bernoulli NB, final comparison.
+- Done: EDA, cleaning, feature engineering, tuning, threshold selection, PCA, final comparison.
+- Next: final report, slides, live demo.
+
+Final model: decision tree (depth 8, min_samples_leaf 200, threshold 0.113).
+Test set: recall 0.842, precision 0.272, F2 0.594, ROC-AUC 0.816.

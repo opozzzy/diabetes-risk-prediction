@@ -1,4 +1,6 @@
 """Model definitions used in the experiments."""
+from sklearn.base import clone
+from sklearn.decomposition import PCA
 from sklearn.dummy import DummyClassifier
 from sklearn.naive_bayes import BernoulliNB, GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
@@ -43,3 +45,18 @@ def search_spaces():
             {"bernoullinb__alpha": [0.1, 1.0, 10.0]},
         ),
     }
+
+
+def tuned_models():
+    """Best parameters found by the grid search in notebook 04."""
+    return {
+        "Decision Tree": DecisionTreeClassifier(max_depth=8, min_samples_leaf=200, random_state=RANDOM_STATE),
+        "k-NN": make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=301)),
+        "Gaussian NB": GaussianNB(var_smoothing=1e-3),
+        "Bernoulli NB": make_pipeline(StandardScaler(), BernoulliNB(alpha=0.1, binarize=0.0)),
+    }
+
+
+def with_pca(model, n_components):
+    """Put scaling and PCA in front of a model. Both are refitted on the training folds."""
+    return make_pipeline(StandardScaler(), PCA(n_components=n_components, random_state=RANDOM_STATE), clone(model))
