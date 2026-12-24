@@ -1,0 +1,4 @@
+,Settings,Best parameters,CV ROC-AUC,Std
+Logistic Regression,3,{'logisticregression__C': 0.01},0.8249433597778824,0.0020367678929119047
+Random Forest,6,"{'max_depth': 16, 'min_samples_leaf': 20}",0.8267421348856056,0.002489638474150521
+Gradient Boosting,8,"{'learning_rate': 0.05, 'max_iter': 200, 'max_leaf_nodes': 15}",0.8304926733711712,0.00235844494492979

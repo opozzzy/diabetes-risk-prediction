@@ -2,6 +2,8 @@
 from sklearn.base import clone
 from sklearn.decomposition import PCA
 from sklearn.dummy import DummyClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import BernoulliNB, GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
@@ -54,6 +56,27 @@ def tuned_models():
         "k-NN": make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=301)),
         "Gaussian NB": GaussianNB(var_smoothing=1e-3),
         "Bernoulli NB": make_pipeline(StandardScaler(), BernoulliNB(alpha=0.1, binarize=0.0)),
+    }
+
+
+def stronger_models():
+    """Extra models compared with the final tree in notebook 07."""
+    return {
+        "Logistic Regression": (
+            make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
+            {"logisticregression__C": [0.01, 0.1, 1.0]},
+        ),
+        "Random Forest": (
+            RandomForestClassifier(n_estimators=100, n_jobs=4, random_state=RANDOM_STATE),
+            {"max_depth": [8, 12, 16],
+             "min_samples_leaf": [20, 50]},
+        ),
+        "Gradient Boosting": (
+            HistGradientBoostingClassifier(random_state=RANDOM_STATE),
+            {"learning_rate": [0.05, 0.1],
+             "max_iter": [100, 200],
+             "max_leaf_nodes": [15, 31]},
+        ),
     }
 
 
